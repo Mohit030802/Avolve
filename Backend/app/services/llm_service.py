@@ -13,6 +13,9 @@ class LLMService:
             temperature=0,
             max_retries=3,
             request_timeout=60.0
+        ).with_retry(
+            stop_after_attempt=3,
+            wait_exponential_jitter=True
         )
         self.parser = PydanticOutputParser(pydantic_object=ResumeSchema)
 
