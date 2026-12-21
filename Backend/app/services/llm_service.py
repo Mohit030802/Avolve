@@ -11,7 +11,8 @@ class LLMService:
             model="gemini-flash-latest",
             google_api_key=settings.google_api_key,
             temperature=0,
-            max_retries=3
+            max_retries=3,
+            timeout=30
         )
         self.parser = PydanticOutputParser(pydantic_object=ResumeSchema)
 
