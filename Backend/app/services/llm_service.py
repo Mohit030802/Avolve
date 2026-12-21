@@ -12,7 +12,7 @@ class LLMService:
             google_api_key=settings.google_api_key,
             temperature=0,
             max_retries=3,
-            timeout=30
+            timeout=60
         )
         self.parser = PydanticOutputParser(pydantic_object=ResumeSchema)
 
